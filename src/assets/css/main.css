@@ -52,7 +52,7 @@ body {
 .p-paginator-prev,
 .p-paginator-next,
 .p-paginator-last,
-.p-select {
+.p-paginator-rpp-dropdown {
   display: none !important;
 }
 
@@ -63,6 +63,6 @@ body {
 }
 
 .p-paginator-page.p-paginator-page-selected {
-    background: #4287f7 !important;
-    color: white !important;
+  background: #4287f7 !important;
+  color: white !important;
 }

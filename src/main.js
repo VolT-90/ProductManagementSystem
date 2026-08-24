@@ -11,11 +11,13 @@ const app = createApp(App)
 
 app.use(router)
 
+console.log('PrimeVue:', PrimeVue)
+console.log('PrimeVue type:', typeof PrimeVue)
+
 app.use(PrimeVue, {
   theme: {
     preset: Aura,
-  },
-  license: 'PRIMEUI-LICENSE-KEY',
+  }
 })
 
 app.mount('#app')
