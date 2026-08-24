@@ -1,0 +1,166 @@
+@media (max-width: 768px) {
+  /* Hide table header */
+  .products-table .p-datatable-thead {
+    display: none;
+  }
+
+  /* Turn table body into normal block */
+  .products-table .p-datatable-table {
+    display: block;
+    width: 100%;
+  }
+
+  .products-table .p-datatable-tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* Each row = card */
+  .products-table .p-datatable-tbody > tr {
+    display: grid;
+
+    grid-template-columns: 42px 1fr auto;
+
+    width: 100%;
+    padding: 10px;
+
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  }
+
+  /* All cells */
+  .products-table .p-datatable-tbody > tr > td {
+    display: block;
+    width: auto !important;
+
+    padding: 0 !important;
+    border: none !important;
+  }
+
+  /* IMAGE */
+  .products-table .image-column {
+    grid-column: 1;
+    grid-row: 1 / 5;
+  }
+
+  /* CODE */
+  .products-table .code-column {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  /* NAME */
+  .products-table .name-column {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  /* CATEGORY */
+  .products-table .category-column {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  /* PRICE */
+  .products-table .price-column {
+    grid-column: 2;
+    grid-row: 4;
+  }
+
+  /* RATING */
+  .products-table .rating-column {
+    grid-column: 2;
+    grid-row: 5;
+  }
+
+  /* STATUS */
+  .products-table .status-column {
+    grid-column: 3;
+    grid-row: 3;
+    width: 100% !important;
+  }
+
+  .products-table .status-column .p-tag {
+    width: 100% !important;
+    justify-content: center;
+  }
+
+  /* ACTIONS */
+  .products-table .actions-column {
+    grid-column: 3;
+    grid-row: 5;
+  }
+
+  /* Smaller image */
+  .products-table .image-column img {
+    width: 38px;
+    height: 38px;
+  }
+
+  /* Text sizes */
+  .products-table .code-column {
+    font-size: 9px;
+    color: #94a3b8;
+  }
+
+  .products-table .name-column {
+    font-size: 12px;
+  }
+
+  .products-table .category-column {
+    font-size: 9px;
+    color: #94a3b8;
+  }
+
+  .products-table .price-column {
+    font-size: 10px;
+    margin-top: 3px;
+  }
+
+  /* Rating */
+  .products-table .rating-column .pi {
+    font-size: 9px;
+  }
+
+  /* Status */
+  .products-table .status-column .p-tag {
+    font-size: 7px;
+    padding: 3px 6px;
+  }
+
+  /* Actions */
+  .products-table .actions-column .p-button {
+    width: 22px !important;
+    height: 22px !important;
+  }
+
+  .products-table .actions-column .p-button-icon {
+    font-size: 9px;
+  }
+
+  /* Paginator */
+  .products-table .p-paginator {
+    margin-top: 2px;
+    padding: 6px;
+    border-radius: 8px;
+  }
+
+  .p-datatable-paginator-bottom{
+  margin-top: 10px;}
+
+  .p-paginator-content {
+  margin-left: 0 !important;}
+
+  .footer{
+    display: none;
+  }
+
+  /* Dialouge */
+  .p-dialog{
+    margin-inline: 20px;
+  }
+}
