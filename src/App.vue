@@ -1,9 +1,11 @@
 <script setup>
-import { Button, Column, DataTable, Dialog, InputIcon, InputText, Label, Tag } from 'primevue'
+import { Button, Column, DataTable, Dialog, FileUpload, InputIcon, InputText, Label, Tag } from 'primevue'
 import Select from 'primevue/select'
 import RadioButton from 'primevue/radiobutton'
 import Search from '@primeicons/vue/search'
 import IconField from 'primevue/iconfield'
+import CloudUpload from '@primeicons/vue/cloud-upload'
+import Times from '@primeicons/vue/times'
 import { ref } from 'vue'
 import { onMounted } from 'vue'
 import { ProductService } from '@/service/ProductService'
@@ -19,6 +21,8 @@ const createAndUpdateVisible = ref(false)
 const category = ref(null)
 
 const categories = ref(['Accessories', 'Electronics', 'Clothing', 'Fitness', 'Home'])
+
+const fu = ref()
 
 const getSeverity = (status) => {
   switch (status) {
@@ -43,6 +47,24 @@ const getSeverityLabel = (status) => {
     default:
       return status
   }
+}
+
+// Image Upload
+const onChoose = () => {
+  fu.value.choose()
+}
+const onUpload = () => {
+  fu.value.upload()
+}
+const onClear = () => {
+  fu.value.clear()
+}
+const formatSize = (bytes) => {
+  if (bytes === 0) return '0 B'
+  const k = 1024
+  const sizes = ['B', 'KB', 'MB']
+  const i = Math.floor(Math.log(bytes) / Math.log(k))
+  return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i]
 }
 
 onMounted(() => {
@@ -230,14 +252,80 @@ onMounted(() => {
           <!-- Image + Name + Description -->
           <div class="grid grid-cols-1 sm:grid-cols-[170px_minmax(0,1fr)] gap-6">
             <!-- Image -->
-            <div class="min-w-0 flex flex-col items-center">
-              <div
-                class="w-[170px] h-[170px] max-w-full border-2 border-dashed border-slate-300 rounded-lg flex items-center justify-center text-slate-400"
+            <div class="max-w-md mx-auto">
+              <FileUpload
+                ref="fu"
+                name="demo[]"
+                url="/api/upload"
+                :multiple="true"
+                accept="image/*"
+                :maxFileSize="1000000"
+                mode="advanced"
+                :pt="{
+                  root: { class: 'border! border-dashed!' },
+                  header: { class: 'hidden!' },
+                  content: { class: 'p-8!' },
+                }"
               >
-                <i class="pi pi-image text-4xl"></i>
-              </div>
-
-              <p class="text-xs text-slate-500 !text-center mt-1">product-image.jpg</p>
+                <template #content="{ files, removeFileCallback, messages }">
+                  <div v-if="messages?.length" class="flex flex-col gap-2">
+                    <Message v-for="msg of messages" :key="msg" severity="error">{{ msg }}</Message>
+                  </div>
+                  <div v-if="files.length" class="flex flex-col gap-4">
+                    <div class="flex items-center justify-between">
+                      <span class="text-sm text-muted-color"
+                        >{{ files.length }} file(s) selected</span
+                      >
+                      <div class="flex items-center gap-2">
+                        <Button variant="text" size="small" @click="onUpload">Upload</Button>
+                        <Button variant="text" size="small" severity="danger" @click="onClear"
+                          >Clear all</Button
+                        >
+                      </div>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                      <div
+                        v-for="(file, index) of files"
+                        :key="file.name + file.size"
+                        class="flex items-center justify-between p-3 rounded-lg bg-surface-50 dark:bg-surface-800"
+                      >
+                        <div class="flex items-center gap-3">
+                          <CloudUpload class="text-primary shrink-0" />
+                          <div class="flex flex-col">
+                            <span class="text-sm font-medium">{{ file.name }}</span>
+                            <span class="text-xs text-muted-color">{{
+                              formatSize(file.size)
+                            }}</span>
+                          </div>
+                        </div>
+                        <Button
+                          type="button"
+                          iconOnly
+                          variant="text"
+                          severity="secondary"
+                          size="small"
+                          rounded
+                          @click="removeFileCallback(index)"
+                        >
+                          <Times />
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                </template>
+                <template #empty>
+                  <div
+                    class="flex flex-col items-center justify-center gap-3 py-8 cursor-pointer"
+                    @click="onChoose"
+                  >
+                    <CloudUpload :size="48" class="text-muted-color" />
+                    <div class="text-center">
+                      <p class="text-lg font-medium mt-0 mb-1">Drop files here</p>
+                      <p class="text-sm text-muted-color m-0">or click to browse</p>
+                    </div>
+                  </div>
+                </template>
+              </FileUpload>
             </div>
 
             <!-- Name + Description -->
