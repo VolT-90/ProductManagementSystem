@@ -22,19 +22,16 @@ export class ProductService extends BaseService {
   }
 
   // READ ALL PRODUCTS
-
   getProducts() {
     return this.getAll()
   }
 
   // READ ONE PRODUCT
-
   getProductById(id) {
     return this.getById(id)
   }
 
   // GENERATE PRODUCT CODE
-
   generateProductCode() {
     const products = this.getData()
 
@@ -48,7 +45,6 @@ export class ProductService extends BaseService {
   }
 
   // CREATE PRODUCT
-
   createProduct(product) {
     const products = this.getData()
 
@@ -77,7 +73,6 @@ export class ProductService extends BaseService {
   }
 
   // UPDATE PRODUCT
-
   updateProduct(id, product) {
     const products = this.getData()
 
@@ -119,25 +114,11 @@ export class ProductService extends BaseService {
   }
 
   // DELETE PRODUCT
-
   deleteProduct(id) {
     return this.deleteById(id)
   }
 
-  // DELETE MULTIPLE PRODUCTS
-
-  deleteProducts(ids) {
-    return this.deleteMany(ids)
-  }
-
-  // DELETE ALL PRODUCTS
-
-  deleteAllProducts() {
-    return this.deleteAll()
-  }
-
   // SEARCH PRODUCTS
-
   searchProducts(searchTerm) {
     const products = this.getData()
 
@@ -165,13 +146,11 @@ export class ProductService extends BaseService {
   }
 
   // PRODUCT EXISTS
-
   productExists(id) {
     return this.exists(id)
   }
 
   // PRODUCTS COUNT
-
   getProductsCount() {
     return this.getCount()
   }

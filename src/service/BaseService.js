@@ -4,9 +4,7 @@ export class BaseService {
     // casting to string to ensure it's a string  
   }
 
-  // =========================
   // GET DATA
-  // =========================
   getData() {
     const data = localStorage.getItem(this.storageKey)
 
@@ -28,9 +26,7 @@ export class BaseService {
     }
   }
 
-  // =========================
   // SAVE DATA
-  // =========================
   saveData(data) {
     localStorage.setItem(
       this.storageKey,
@@ -38,16 +34,12 @@ export class BaseService {
     )
   }
 
-  // =========================
   // GET ALL
-  // =========================
   getAll() {
     return this.getData()
   }
 
-  // =========================
   // GET BY ID
-  // =========================
   getById(id) {
     const data = this.getData()
 
@@ -58,9 +50,7 @@ export class BaseService {
     )
   }
 
-  // =========================
   // DELETE BY ID
-  // =========================
   deleteById(id) {
     const data = this.getData()
 
@@ -81,9 +71,7 @@ export class BaseService {
     return updatedData
   }
 
-  // =========================
   // DELETE MULTIPLE
-  // =========================
   deleteMany(ids) {
     const data = this.getData()
 
@@ -98,34 +86,19 @@ export class BaseService {
     return updatedData
   }
 
-  // =========================
-  // DELETE ALL
-  // =========================
-  deleteAll() {
-    this.saveData([])
-
-    return []
-  }
-
-  // =========================
   // CLEAR STORAGE
-  // =========================
   clear() {
     localStorage.removeItem(this.storageKey)
 
     return []
   }
 
-  // =========================
   // COUNT
-  // =========================
   getCount() {
     return this.getData().length
   }
 
-  // =========================
   // EXISTS
-  // =========================
   exists(id) {
     const data = this.getData()
 
