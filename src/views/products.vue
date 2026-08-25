@@ -49,7 +49,7 @@
     <!-- Table -->
     <div class="w-full">
       <DataTable
-        :value="products"
+        :value="filteredProducts"
         paginator
         :rows="5"
         :rowsPerPageOptions="[5, 10, 20]"
@@ -62,9 +62,7 @@
         <!-- NAME -->
         <Column header="Name" class="name-column">
           <template #body="{ data }">
-            <span class="font-semibold text-slate-800">
-              {{ data.name }}
-            </span>
+            <span class="font-semibold text-slate-800" v-html="highlightText(data.name)"></span>
           </template>
         </Column>
 
@@ -167,6 +165,36 @@ import DeleteModal from '@/components/deleteModal.vue'
 const value1 = ref('')
 
 const products = ref([])
+const filteredProducts = computed(() => {
+  const search = value1.value.trim().toLowerCase()
+
+  if (!search) {
+    return products.value
+  }
+
+  return products.value.filter((product) =>
+    String(product.name || '')
+      .toLowerCase()
+      .includes(search)
+  )
+})
+
+const highlightText = (text) => {
+  if (!value1.value.trim()) {
+    return text
+  }
+
+  const search = value1.value.trim()
+
+  const escapedSearch = search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+  const regex = new RegExp(`(${escapedSearch})`, 'gi')
+
+  return String(text).replace(
+    regex,
+    '<mark class="bg-yellow-200 text-slate-900 rounded px-0.5">$1</mark>'
+  )
+}
 
 const deleteVisible = ref(false)
 const deleteProductId = ref(null) 
